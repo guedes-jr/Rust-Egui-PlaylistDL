@@ -1,0 +1,45 @@
+[package]
+name = "playlist-dl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Baixa playlists, álbuns e faixas do Deezer, Spotify e YouTube"
+
+[[bin]]
+name = "playlist-dl"
+path = "src/main.rs"
+
+[dependencies]
+playlist-core.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+eframe = { version = "0.38", features = ["persistence"] }
+egui_extras = { version = "0.38", features = ["http", "image"] }
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+lofty = "0.26"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[package.metadata.deb]
+name = "playlist-dl"
+maintainer = "Playlist DL"
+copyright = "2026, Playlist DL"
+extended-description = """\
+Baixa playlists, álbuns e faixas do Deezer, Spotify e YouTube (o serviço \
+é reconhecido pelo link). Faixas do Deezer e do Spotify são procuradas no \
+YouTube e o melhor vídeo é escolhido por uma nota; links do YouTube são \
+baixados direto. Salva em MP3, M4A, Opus ou FLAC, com tags, capa e letra. Inclui o app com interface (playlist-dl) e a linha de \
+comando (playlist-dl-cli)."""
+section = "sound"
+priority = "optional"
+depends = "$auto, ffmpeg, xdg-utils, libgl1, libegl1, libxkbcommon0, libwayland-client0, libwayland-egl1, libwayland-cursor0"
+recommends = "libnotify-bin, nodejs"
+suggests = "yt-dlp"
+assets = [
+    ["target/release/playlist-dl", "usr/bin/", "755"],
+    ["target/release/playlist-dl-cli", "usr/bin/", "755"],
+    ["../packaging/playlist-dl.desktop", "usr/share/applications/", "644"],
+    ["../packaging/playlist-dl.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["../README.md", "usr/share/doc/playlist-dl/README.md", "644"],
+]

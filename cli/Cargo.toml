@@ -1,0 +1,17 @@
+[package]
+name = "playlist-dl-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Linha de comando do Playlist DL"
+
+[[bin]]
+name = "playlist-dl-cli"
+path = "src/main.rs"
+
+[dependencies]
+playlist-core.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+clap = { version = "4", features = ["derive"] }

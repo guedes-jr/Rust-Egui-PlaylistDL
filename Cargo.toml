@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["core", "cli", "app"]
+
+[workspace.package]
+version = "0.6.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+playlist-core = { path = "core" }
+anyhow = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "sync", "fs", "signal", "io-util", "time"] }
+tokio-util = "0.7"
+
+[profile.release]
+strip = true
+lto = "thin"
+
+# Sem informação de depuração nos builds de teste: ocupa muito menos disco.
+[profile.dev]
+debug = false
+
+[profile.dev.package."*"]
+debug = false

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Playlist DL
+GenericName=Baixador de playlists
+Comment=Baixe playlists, álbuns e faixas do Deezer, Spotify e YouTube
+Exec=playlist-dl
+Icon=playlist-dl
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=deezer;spotify;youtube;mp3;playlist;álbum;música;download;letra;
+StartupWMClass=playlist-dl
+StartupNotify=true
